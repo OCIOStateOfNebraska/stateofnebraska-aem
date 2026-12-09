@@ -1,0 +1,214 @@
+{
+  "templates": [
+    {
+      "name": "necc-content",
+      "urls": [
+        "https://childrens.nebraska.gov/ActiveSubgroups.html",
+        "https://childrens.nebraska.gov/ArchivedSubgroups.html",
+        "https://childrens.nebraska.gov/Committees/ARCommittee.html",
+        "https://childrens.nebraska.gov/Committees/B2ICommittee.html",
+        "https://childrens.nebraska.gov/Committees/FCRateCommittee.html",
+        "https://childrens.nebraska.gov/Committees/FosterCareRateCommittee2012.html",
+        "https://childrens.nebraska.gov/Committees/IVEDemoProjectCommittee2012.html",
+        "https://childrens.nebraska.gov/Committees/IVEPenRateSC.html",
+        "https://childrens.nebraska.gov/Committees/IVEWaiverSC.html",
+        "https://childrens.nebraska.gov/Committees/JuvenileServicesCommittee.html",
+        "https://childrens.nebraska.gov/Committees/LOCSubCommittee.html",
+        "https://childrens.nebraska.gov/Committees/PsychotropicMedicationCommittee.html",
+        "https://childrens.nebraska.gov/Committees/SFACommittee.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsAR20.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsAR21.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsAR22.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsAR23.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsAR24.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsAR25.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsAR26.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsB2I13.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsB2I14.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsB2I15.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsB2I16.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsB2I17.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsB2I18.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsB2I19.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsB2I20.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsB2I21.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsB2I22.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsB2I23.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsB2I24.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsB2I25.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsB2I26.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsFCRRC13.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsFCRRC14.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsFCRRC15.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsFCRRC16.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsFCRRC17.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsFCRRC18.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsFCRRC19.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsFCRRC20.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsFCRRC21.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsFCRRC22.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsFCRRC23.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsFCRRC24.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsFCRRC25.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsFCRRC26.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsJSC19.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsLOCSC12.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsMeds12.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsMeds14.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsMeds15.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsMeds16.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsMeds17.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsMeds18.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsNCC12.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsNCC13.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsNCC14.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsNCC15.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsNCC16.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsNCC17.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsNCC18.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsNCC19.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsNCC20.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsNCC21.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsNCC22.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsNCC23.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsNCC24.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsNCC25.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsNCC26.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsNTF17.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsNormalcy16.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsOJS12.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsOJS13.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsOJS14.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsOJS15.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsOJS16.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsOJS17.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsOJS18.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsSFA15.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsSFA16.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsSFA18.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsSFA19.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsSFA20.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsSFA21.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsSFA22.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsSFA23.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsSFA24.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsSFA25.html",
+        "https://childrens.nebraska.gov/MemberResources.html",
+        "https://childrens.nebraska.gov/News/BillsOfInterest.html",
+        "https://childrens.nebraska.gov/News/MembershipOpenings.html",
+        "https://childrens.nebraska.gov/Subcommittees/APPLASubcommittee.html",
+        "https://childrens.nebraska.gov/Taskforces/LegalPartiesTaskforce.html",
+        "https://childrens.nebraska.gov/Taskforces/NormalcyTaskForce.html",
+        "https://childrens.nebraska.gov/Taskforces/SFATaskforce.html",
+        "https://childrens.nebraska.gov/Taskforces/StructureTaskforce.html",
+        "https://childrens.nebraska.gov/Workgroups/B2iEvaluationWorkgroup.html",
+        "https://childrens.nebraska.gov/Workgroups/CommunityOwnershipWorkgroup.html",
+        "https://childrens.nebraska.gov/Workgroups/DTARWorkgroup.html",
+        "https://childrens.nebraska.gov/Workgroups/LOCWorkgroup.html",
+        "https://childrens.nebraska.gov/Workgroups/SOCWorkgroup.html",
+        "https://childrens.nebraska.gov/Workgroups/TFCWorkgroup.html",
+        "https://childrens.nebraska.gov/Workgroups/WorkforceWorkgroup.html",
+        "https://childrens.nebraska.gov/contact.html",
+        "https://childrens.nebraska.gov/Subcommittees/NormalcySubcommittee.html"
+      ],
+      "representativeUrl": "https://childrens.nebraska.gov/ActiveSubgroups.html",
+      "description": "NECC content pages: subgroup listings, committee/workgroup/subcommittee/taskforce pages, news, contact, member resources and past meeting document pages",
+      "blocks": [
+        {
+          "name": "info-card-grid",
+          "instances": [
+            "div.content-padding table[width=\"45%\"]"
+          ],
+          "pageInstances": {
+            "https://childrens.nebraska.gov/ActiveSubgroups.html": [
+              "div.content-padding table"
+            ],
+            "https://childrens.nebraska.gov/ArchivedSubgroups.html": [
+              "div.content-padding table"
+            ]
+          }
+        },
+        {
+          "name": "table",
+          "instances": [
+            "div.content-padding table[width=\"100%\"]"
+          ]
+        }
+      ],
+      "urlPattern": "/*",
+      "sections": [
+        {
+          "id": "rc1",
+          "name": "Main content",
+          "selector": [
+            "div.content > div.content-padding",
+            "div.content-padding",
+            "body > div.container-fluid > div.content"
+          ],
+          "style": null,
+          "blocks": [
+            "info-card-grid",
+            "table"
+          ],
+          "defaultContent": [
+            "div.content-padding h1",
+            "div.content-padding h2",
+            "div.content-padding h3",
+            "div.content-padding h4",
+            "div.content-padding p",
+            "div.content-padding ul",
+            "div.content-padding ol",
+            "div.content-padding table:not([width=\"45%\"]):not([width=\"100%\"])"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "necc-meetings-jsc",
+      "urls": [
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsJSC20.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsJSC21.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsJSC22.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsJSC23.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsJSC24.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsJSC25.html",
+        "https://childrens.nebraska.gov/Meetings/PastMeetingDocsJSC26.html"
+      ],
+      "representativeUrl": "https://childrens.nebraska.gov/Meetings/PastMeetingDocsJSC20.html",
+      "description": "NECC Juvenile Services Committee past meeting document pages",
+      "blocks": [
+        {
+          "name": "table",
+          "instances": [
+            "div.content-padding table[width=\"100%\"]"
+          ]
+        }
+      ],
+      "urlPattern": "/Meetings/*",
+      "sections": [
+        {
+          "id": "rc1",
+          "name": "Main content",
+          "selector": [
+            "div.content > div.content-padding",
+            "div.content-padding",
+            "body > div.container-fluid > div.content"
+          ],
+          "style": null,
+          "blocks": [
+            "table"
+          ],
+          "defaultContent": [
+            "div.content-padding h1",
+            "div.content-padding h2",
+            "div.content-padding p",
+            "div.content-padding ul"
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "projectType": "da"
+  }
+}
