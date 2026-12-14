@@ -1,5 +1,5 @@
 import {
-	button, div, img, figcaption, figure, p, a
+	button, div, img, figcaption, figure, p, a, domEl
 } from '../../scripts/dom-helpers.js';
 import { getIndividualIcon } from '../../scripts/utils.js';
 import { createOptimizedPicture } from '../../scripts/aem.js';
@@ -10,48 +10,64 @@ import { createOptimizedPicture } from '../../scripts/aem.js';
  * @param {number} index 
  */
 function createModal( images, index ) {
-	const modal = div (
-		{ class: 'gallery__modal-overlay' },
+	const item = images[index];
+	let media;
+	if ( item.type === 'youtube' ) {
+		media = item.embed.cloneNode( true );
+		if ( item.title && media.title === 'YouTube video player' ) media.title = item.title;
+	} else if ( item.type === 'video' ) {
+		media = domEl( 'video', { src: item.src, controls: '', playsinline: '', preload: 'metadata', ['aria-label']: item.title } );
+	} else {
+		media = img( { src: item.image.src, alt: item.image.alt } );
+	}
+	const modal = domEl (
+		'dialog',
+		{
+			class: 'gallery__modal-overlay',
+			['aria-label']: item.type === 'image' ? 'Image viewer' : 'Video viewer',
+			...( item.caption ? { ['aria-describedby']: 'fig' + index } : {} )
+		},
 		div (
 			{ 
-				class: 'gallery__modal-content',
-				role: 'dialog',
-				['aria-modal']: true,
-				['aria-label']: 'Image viewer',
-				['aria-describedby']: 'fig' + index
+				class: `gallery__modal-content${item.type !== 'image' ? ' gallery__modal-content--video' : ''}`,
 			},
 			div (
 				{ class: 'modal-controls' },
-				button( { class: 'usa-button usa-button--outline', id: 'close-button', ['aria-label']:'Close image' } ),
+				button( { class: 'usa-button usa-button--outline', ['aria-label']: item.type === 'image' ? 'Close image' : 'Close video' } ),
 			),
 			figure (
-				{ class: 'image-container', 'aria-describedby': 'fig' + index},
-				img ( { src: images[index]['image'].src, alt: images[index]['image'].alt } ),
-				images[index].caption? figcaption(
+				{ class: 'image-container' },
+				media,
+				item.caption? figcaption(
 					{ class: 'modal-caption', id: 'fig' + index },
-					images[index].caption + ' ',
+					item.caption + ' ',
 				): '',
-				images[index].link ? images[index].link: ''	
+				item.link ? item.link: ''
 			),
 		),
 	);
 
-	const closeButton = modal.querySelector( '#close-button' );
+	const closeButton = modal.querySelector( '.modal-controls button' );
 	getIndividualIcon( closeButton, 'close' );
 	
 	closeButton.addEventListener( 'click', () => {
+		modal.close();
+	} );
+
+	modal.addEventListener( 'keydown', ( event ) => {
+		if ( event.key === 'Escape' ) {
+			event.preventDefault();
+			modal.close();
+		}
+	} );
+
+	modal.addEventListener( 'close', () => {
 		modal.remove();
 		images[index].button.focus();
 	} );
-
-	modal.addEventListener( 'keydown', ( e ) => {
-		if( e.key === 'Escape' ){
-			modal.remove();
-			images[index].button.focus();
-		}
-	} );
 	
 	document.body.appendChild( modal );
+	modal.showModal();
 	closeButton.focus();
 }
 
@@ -93,14 +109,38 @@ export default function decorate( block, override=[] ) {
 		if( !row ){
 			return;
 		}
-		const image = row.querySelector( 'img' );
-		const caption = row.querySelector( 'p:not(:has(.usa-button))' );
-		const link = row.querySelector( 'a' );
+		const mediaCell = row.firstElementChild || row;
+		const image = mediaCell.querySelector( 'img' );
+		let embed = mediaCell.querySelector( 'iframe[src*="youtube.com/embed/"], iframe[src*="youtube-nocookie.com/embed/"]' );
+		const mediaLink = [...mediaCell.querySelectorAll( 'a[href]' )].find( ( element ) => /\.(mp4|mov|m4v|webm|ogv)(?:[?#]|$)/i.test( element.href ) );
+		const youtubeLink = [...mediaCell.querySelectorAll( 'a[href]' )].find( ( element ) => /^(www\.|m\.)?(youtube\.com|youtube-nocookie\.com|youtu\.be)$/i.test( element.hostname ) );
+		if ( !embed && youtubeLink ) {
+			const url = new URL( youtubeLink.href );
+			const id = url.hostname.endsWith( 'youtu.be' ) ? url.pathname.split( '/' )[1] : url.searchParams.get( 'v' ) || url.pathname.match( /^\/(?:embed|shorts|live)\/([^/]+)/ )?.[1];
+			if ( id ) embed = domEl( 'iframe', { src: `https://www.youtube.com/embed/${encodeURIComponent( id )}?rel=0&color=white`, title: 'YouTube video player', allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture', allowfullscreen: '' } );
+		}
+		const type = embed ? 'youtube' : mediaLink ? 'video' : 'image';
+		if ( type === 'image' && !image ) return;
+		const captionCell = row.children[1];
+		const captionContent = captionCell?.cloneNode( true );
+		captionContent?.querySelectorAll( 'a' ).forEach( ( element ) => element.remove() );
+		const caption = captionContent?.matches( 'a' ) ? '' : captionContent?.textContent.trim();
+		const authoredTitle = captionCell?.querySelector( 'h1, h2, h3, h4, h5, h6' )?.textContent.trim()
+			|| ( type === 'youtube' && embed.title !== 'YouTube video player' ? embed.title : '' );
+		const title = authoredTitle || caption
+			|| ( mediaLink ? decodeURIComponent( new URL( mediaLink.href ).pathname.split( '/' ).pop() ).replace( /\.[^.]+$/, '' ) : '' )
+			|| 'YouTube video';
+		const link = captionCell?.querySelector( 'a' ) || ( type === 'image' ? row.querySelector( 'a' ) : null );
 		link?.classList.add( 'usa-button--secondary' );
 		
 		const imageObj ={
+			type,
 			'image': image,
-			'caption': caption?.textContent,
+			embed,
+			'src': mediaLink?.href,
+			caption,
+			title,
+			authoredTitle,
 			'link': link,
 		};
 		images.push( imageObj );
@@ -112,20 +152,38 @@ export default function decorate( block, override=[] ) {
 	
 	images.forEach( ( imgEl, index ) => {
 
-		if( imgEl.image.alt == '' ){
+		if( imgEl.type === 'image' && imgEl.image.alt == '' ){
 			missingAlts.push( index+1 );
 		}
 		else{
+			const videoId = imgEl.embed?.src.match( /\/embed\/([^?&/]+)/ )?.[1];
+			const placeholder = () => div( { class: 'gallery__video-placeholder', ['aria-hidden']: true } );
+			const thumbnail = imgEl.image?.cloneNode( true ) || ( videoId ? img( { src: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`, alt: '' } ) : placeholder() );
+			if ( videoId && !imgEl.image ) thumbnail.addEventListener( 'error', () => thumbnail.replaceWith( placeholder() ) );
 			const galleryItem = button( { 
-				class: 'gallery__item',
-				['aria-label']: `Open image ${index + 1} of ${images.length}`
+				class: `gallery__item${imgEl.type !== 'image' ? ' gallery__item--video' : ''}`,
+				['aria-label']: `Open ${imgEl.type === 'image' ? 'image' : 'video'} ${index + 1} of ${images.length}: ${imgEl.type === 'image' ? imgEl.image.alt : imgEl.title}`
 			}, 
-			imgEl['image'].cloneNode( true ),
+			thumbnail,
 			div( { class: 'hover-circle' , ['aria-hidden']: true } ),	
 			);
 
 			galleryItem.querySelector( 'a' )?.classList.add( 'hidden' );
-			galleryGrid.appendChild( galleryItem );
+			if ( imgEl.type === 'image' ) {
+				galleryGrid.appendChild( galleryItem );
+			} else {
+				const titleElement = p( { class: 'gallery__video-title' }, imgEl.title );
+				galleryGrid.appendChild( div( { class: 'gallery__video-item' }, galleryItem, titleElement ) );
+				if ( videoId && !imgEl.authoredTitle ) {
+					const url = `https://www.youtube.com/oembed?format=json&url=${encodeURIComponent( `https://www.youtube.com/watch?v=${videoId}` )}`;
+					fetch( url ).then( ( response ) => response.ok ? response.json() : null ).then( ( data ) => {
+						if ( !data?.title ) return;
+						imgEl.title = data.title;
+						titleElement.textContent = data.title;
+						galleryItem.setAttribute( 'aria-label', `Open video ${index + 1} of ${images.length}: ${data.title}` );
+					} ).catch( () => {} );
+				}
+			}
 			imgEl['button'] = galleryItem;
 
 			galleryItem.addEventListener( 'click', () => {
