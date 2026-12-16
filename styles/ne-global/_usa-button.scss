@@ -2,9 +2,27 @@
 
 .usa-button {
 	$block: 'usa-button';
+	$primary-button-color: var(--theme-primary-btn-bg);
+	$primary-button-color-hover: var(--theme-primary-btn-hover);
+	$primary-button-color-active: var(--theme-primary-btn-active);
+	$secondary-button-color: var(--theme-secondary-btn-bg);
+	$secondary-button-color-hover: var(--theme-secondary-btn-hover);
 
 	transition: background-color $transition, text-decoration-color $transition;
 	font-size: font-size('ui', 'sm');
+
+	background-color: $primary-button-color;
+	color: var(--theme-primary-btn-text);
+
+	&:hover,
+	&.#{$block}--hover {
+		background-color: $primary-button-color-hover;
+	}
+
+	&:active,
+	&.#{$block}--active {
+		background-color: $primary-button-color-active;
+	}
 
 	.icon {
 		display: flex; // to help with the vertical aligment
@@ -15,7 +33,7 @@
 			font-style: normal;
 		}
 	}
-	
+
 	&.usa-link--external {
 		&:after {
 			margin-top: 0;
@@ -25,27 +43,52 @@
 	&--secondary {
 		$button-context: 'Button';
 
+		background-color: $secondary-button-color;
+		color: var(--theme-secondary-btn-text);
+
 		&:visited {
-			@include set-text-from-bg('secondary', $context: $button-context);
+			background-color: $secondary-button-color;
+			color: var(--theme-secondary-btn-text);
 		}
 
 		&:hover,
 		&.#{$block}--hover {
-			@include set-text-and-bg('secondary-light', $context: $button-context);
+			background-color: $secondary-button-color-hover;
+			color: var(--theme-secondary-btn-text);
 		}
 
 		&:active,
 		&.#{$block}--active {
-			@include set-text-and-bg('secondary-lighter', $context: $button-context);
+			background-color: $secondary-button-color-hover;
+			color: var(--theme-secondary-btn-text);
 		}
 	}
 
 	&--outline {
 		text-decoration: underline;
 		text-decoration-color: transparent;
+		color: $primary-button-color;
+		box-shadow: inset 0 0 0 2px $primary-button-color;
+		background-color: transparent;
+
+		&:visited {
+			color: $primary-button-color;
+		}
 
 		&:hover,
 		&.#{$block}--hover {
+			background-color: transparent;
+			color: $primary-button-color-hover;
+			box-shadow: inset 0 0 0 2px $primary-button-color-hover;
+			text-decoration: underline;
+			text-decoration-color: currentcolor;
+		}
+
+		&:active,
+		&.#{$block}--active {
+			background-color: transparent;
+			color: $primary-button-color-active;
+			box-shadow: inset 0 0 0 2px $primary-button-color-active;
 			text-decoration: underline;
 			text-decoration-color: currentcolor;
 		}
@@ -69,36 +112,4 @@
 			box-shadow: $button-stroke color('white');
 		}
 	}
-}
-
-body.theme--nde {
-	.usa-button {
-		background: #{$ne-color-nde};
-
-		&:hover,
-		&:active {
-			background: #{$ne-color-nde-dark};
-		}
-
-		&--secondary {
-			background: #{$ne-color-nde-accent};
-			&:hover,
-			&:active {
-				background: #{$ne-color-nde-accent-light};
-			}
-		}
-
-		&--outline {
-			background: transparent;
-			color: #{$ne-color-nde};
-			box-shadow: inset 0 0 0 2px #{$ne-color-nde};
-
-			&:hover,
-			&:active {
-				color: #{$ne-color-nde};
-				box-shadow: inset 0 0 0 2px #{$ne-color-nde-dark};
-			}
-		}
-	}
-
 }

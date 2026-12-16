@@ -18,7 +18,7 @@ $block: 'gallery';
 			left: 50%;
 			transform: translate(-50%, -50%) scale(0);
 			transition: transform 0.3s ease;
-			background-color: color(secondary);
+			background-color: var(--theme-secondary);
 			pointer-events: none;
 		}
 
@@ -91,7 +91,7 @@ $block: 'gallery';
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		background: #000000e6;
+		background: var(--theme-overlay-dark);
 		z-index: z-index('top');
 
 	}

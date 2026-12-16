@@ -7,9 +7,10 @@ $block: 'usa-hero';
 // Rectangle mask for content + curved mask for bottom
 $rect-mask: url('data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E');
 
-.#{$block} {
-	$bg-w-picture: color('primary-darker');
+$bg-w-picture: var(--theme-hero-bg-w-picture);
 
+
+.#{$block} {
 	position: relative;
 	margin-bottom: units($hero-spacing-sm);
 	background: $bg-w-picture;
@@ -34,14 +35,13 @@ $rect-mask: url('data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%
 		z-index: -1;
 
 		&:after {
-			$transparent-primary: rgba($bg-w-picture, 0);
 			position: absolute;
 			top: 50%;
 			right: 0;
 			bottom: 0;
 			left: 0;
 			display: block;
-			background: linear-gradient(to bottom, $transparent-primary, $bg-w-picture);
+			background: linear-gradient(to bottom, transparent, $bg-w-picture);
 			content: '';
 		}
 
@@ -135,7 +135,7 @@ $rect-mask: url('data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%
 		picture,
 		&__video {
 			&:after {
-				$transparent-black: rgba(0, 0, 0, 0%); // stylelint-disable-line color-function-notation
+				$transparent-black: var(--theme-transparent-black);
 				background: linear-gradient(to right, color('black-transparent-80'), color('black-transparent-60') 60%, $transparent-black);
 			}
 		}

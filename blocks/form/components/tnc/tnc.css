@@ -1,6 +1,6 @@
 .tnc__text-decoration {
-		color: #969696;
-		border: 1px solid #ccc;
+		color: var(--theme-text-muted);
+		border: 1px solid var(--theme-form-border);
 		border-radius: .25rem;
 		max-height: 160px;
 		margin-bottom: .25rem;

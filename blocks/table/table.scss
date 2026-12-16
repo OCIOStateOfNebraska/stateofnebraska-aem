@@ -28,14 +28,14 @@ $table-icon: px-to-rem(28px);
 	@include u-margin(0);
 	@include u-width('full');
 	transition: box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
-	border: 1px solid #000;
+	border: 1px solid color('black');
 	font-size: size('body', 'sm');
 	border-collapse: collapse;
 	border-spacing: 0;
 
 	th,
 	td {
-		border: 1px solid #1c1c1c2e;
+		border: 1px solid var(--theme-table-border);
 
 		&.#{$block}--is-sticky {
 			position: sticky;
@@ -50,7 +50,7 @@ $table-icon: px-to-rem(28px);
 				width: px-to-rem(1px);
 				height: 100%;
 				background-color: color('black');
-				box-shadow: 2px 0 5px rgb(0 0 0 / 10%);
+				box-shadow: 2px 0 5px var(--theme-shadow-10);
 				content: '';
 				z-index: 3;
 			}
@@ -68,11 +68,11 @@ $table-icon: px-to-rem(28px);
 	}
 
 	th {
-		border: 1px solid #000;
+		border: 1px solid color('black');
 
 		&[scope='col'],
 		&[scope='row'] {
-			background-color: color('primary');
+			background-color: var(--theme-primary);
 			color: color('white');
 		}
 	}
@@ -82,7 +82,7 @@ $table-icon: px-to-rem(28px);
 		border: 0;
 
 		@media (forced-colors: none) {
-			scrollbar-color: color('primary') color('primary-lighter');
+			scrollbar-color: var(--theme-primary) var(--theme-primary-lighter);
 
 			@supports selector(::-webkit-scrollbar) {
 				scrollbar-color: auto;
@@ -93,16 +93,16 @@ $table-icon: px-to-rem(28px);
 				}
 
 				&::-webkit-scrollbar-track {
-					background-color: color('primary-lighter');
+					background-color: var(--theme-primary-lighter);
 				}
 
 				&::-webkit-scrollbar-thumb {
-					border: px-to-rem(3px) solid color('primary-lighter');
+					border: px-to-rem(3px) solid var(--theme-primary-lighter);
 					border-radius: px-to-rem(4px);
-					background-color: color('primary');
+					background-color: var(--theme-primary);
 
 					&:hover {
-						background-color: color('primary-darker');
+						background-color: var(--theme-primary-dark);
 					}
 				}
 			}
@@ -114,12 +114,14 @@ $table-icon: px-to-rem(28px);
 		@include u-border-bottom(0);
 		@include u-padding(1);
 		@include u-height(7);
-		@include u-bg('primary-darker');
-		@include u-text('white');
 		position: sticky;
 		left: 0;
 		display: flex;
 		justify-content: space-between;
+		background-color: var(--theme-primary-dark);
+
+		@include u-text('white');
+
 		z-index: 1;
 
 		.usa-text-input {
@@ -155,7 +157,7 @@ $table-icon: px-to-rem(28px);
 						left: 0;
 						width: px-to-rem(4px);
 						height: 100%;
-						background-color: color('secondary');
+						background-color: var(--theme-secondary);
 						content: '';
 					}
 				}
@@ -167,7 +169,7 @@ $table-icon: px-to-rem(28px);
 					color: color('black');
 
 					&:first-child {
-						box-shadow: inset px-to-rem(4px) 0 color('secondary');
+						box-shadow: inset px-to-rem(4px) 0 var(--theme-secondary);
 					}
 				}
 			}
@@ -218,7 +220,7 @@ $table-icon: px-to-rem(28px);
 						left: 0;
 						width: 100%;
 						height: px-to-rem(4px);
-						background-color: color('secondary');
+						background-color: var(--theme-secondary);
 						content: '';
 					}
 				}
@@ -228,22 +230,22 @@ $table-icon: px-to-rem(28px);
 
 
 		&[aria-sort='ascending'] {
-			background-color: color('primary-light');
+			background-color: var(--theme-primary-light);
 
 			button {
 				&:focus {
-					outline-color: color('secondary');
+					outline-color: var(--theme-secondary);
 				}
 			}
 		}
 
 		&[aria-sort='descending'] {
-			background-color: color('primary-light');
+			background-color: var(--theme-primary-light);
 
 			button {
 
 				&:focus {
-					outline-color: color('secondary');
+					outline-color: var(--theme-secondary);
 				}
 			}
 		}
@@ -257,7 +259,7 @@ $table-icon: px-to-rem(28px);
 		text-align: left;
 
 		&[data-sort-active] {
-			background-color: color('primary-lighter');
+			background-color: var(--theme-primary-lighter);
 
 			button {
 				@include u-text('black');
@@ -286,7 +288,7 @@ $table-icon: px-to-rem(28px);
 	th {
 		&[role='columnheader'] {
 			&:not([aria-sort]) {
-				@include u-bg('primary');
+				background-color: var(--theme-primary);
 
 				button {
 					@include u-text('white');

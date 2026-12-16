@@ -7,6 +7,9 @@
 	margin-bottom: units($component-spacing-sm);
 
 	.usa-summary-box {
+		border-left-color: var(--theme-primary);
+		background-color: var(--theme-primary-lighter);
+
 		&__text {
 			font-size: size('body', 5);
 		}

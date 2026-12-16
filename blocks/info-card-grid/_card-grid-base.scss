@@ -33,7 +33,7 @@
 		&__heading,
 		a:not(.usa-button),
 		.section-background--full.section-background--dark & a:not(.usa-button) { // stronger selector to overcome section styles
-			color: color('primary');
+			color: var(--theme-link);
 		}
 
 		&__img {
@@ -55,7 +55,7 @@
 
 		&:not(:has(.#{$block}__img)) {
 			.#{$block}__container {
-				border-top: 2px solid color('secondary');
+				border-top: 2px solid var(--theme-secondary);
 				border-top-left-radius: 0;
 				border-top-right-radius: 0;
 			}
@@ -90,7 +90,7 @@
 	&:has(.filled) {
 		.#{$block} {
 			&__container {
-				background-color: color('primary-dark');
+				background-color: var(--theme-card-filled-bg);
 				
 				// stylelint-disable-next-line scss/selector-nest-combinators
 				&,

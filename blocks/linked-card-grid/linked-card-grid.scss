@@ -5,8 +5,8 @@
 	$block: 'usa-card';
 	$icon-size: px-to-rem(48px);
 
-	@mixin hover-shadow($color: color('secondary')) {
-		box-shadow: 0 0 0 3px $color, 0 8px 16px 0 rgb(0 0 0 / 10%);
+	@mixin hover-shadow($color: var(--theme-secondary)) {
+		box-shadow: 0 0 0 3px $color, 0 8px 16px 0 var(--theme-shadow-10);
 	}
 
 	@include card-grid-base.card-grid-wrapper;
@@ -65,7 +65,7 @@
 			svg {
 				width: $icon-size;
 				height: $icon-size;
-				fill: color('primary');
+				fill: var(--theme-primary);
 			}
 		}
 	}

@@ -37,7 +37,7 @@ $block: 'usa-sidenav';
 	@mixin sidenav-bar {
 		.usa-current {
 			&:after {
-				background-color: color(secondary);
+				background-color: var(--theme-secondary);
 			}
 		}
 	}

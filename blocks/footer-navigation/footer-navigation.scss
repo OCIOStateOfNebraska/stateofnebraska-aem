@@ -71,7 +71,12 @@
 			
 			// Make back to top button match button outline style
 			a {
+				color: var(--theme-primary-btn-bg);
 				text-decoration: none;
+
+				&:visited {
+					color: var(--theme-primary-btn-bg);
+				}
 				
 				&:hover {
 					text-decoration: underline;
@@ -79,7 +84,7 @@
 				
 				&:hover,
 				&:focus {
-					color: color('primary-dark');
+					color: var(--theme-primary-btn-hover);
 				}
 				
 				&:focus-visible {
@@ -152,7 +157,7 @@
 
 		&__secondary-section {
 			padding: 0;
-			background-color: color('primary-darker');
+			background-color: var(--theme-footer-secondary-bg);
 			color: color('white');
 			
 			a {
@@ -166,7 +171,7 @@
 
 		&__logo-social-row {
 			@include u-padding-y(2.5);
-			background-color: color('primary-dark');
+			background-color: var(--theme-footer-logo-bg);
 			
 			.#{$block} {
 				&__logo-img {
@@ -257,20 +262,6 @@
 		
 		&__copyright {
 			@include u-padding-y(2);
-		}
-	}
-}
-
-body{ 
-	&.theme--nde { 
-		.usa-footer {
-			&__logo-social-row{
-				background-color: #{$ne-color-nde};
-			}
-
-			&__secondary-section {
-				background-color: #{$ne-color-nde-dark};
-			}
 		}
 	}
 }

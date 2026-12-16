@@ -42,7 +42,7 @@ $block: 'usa-in-page-nav';
 							top: 90%;
 							width: 100%;
 							min-height: units(0.5);
-							background-color: color('secondary');
+							background-color: var(--theme-secondary);
 						}
 					}
 				}
@@ -117,7 +117,7 @@ $block: 'usa-in-page-nav';
 							top: 0;
 							left: units(1px) * -1; // on top of the __list border
 							width: units(0.5);
-							background: color('secondary');
+							background: var(--theme-secondary);
 						}
 					}
 				}

@@ -52,7 +52,19 @@ a {
 			margin-left: px-to-rem(4px);
 		}
 	}
-	
+
+	.theme--nde &:not(.usa-button):not(.backdrop-card__link) {
+		color: var(--theme-link);
+
+		&:visited {
+			color: var(--theme-link);
+		}
+
+		&:hover,
+		&:focus {
+			color: var(--theme-link-hover);
+		}
+	}
 }
 
 figure {
@@ -105,7 +117,7 @@ h2 {
 body.theme--nde { 
 	.h2--underline {
 		&:after {
-			background-color: #{$ne-color-nde-dark};
+			background-color: $ne-color-nde-dark;
 		}
 	}
 }

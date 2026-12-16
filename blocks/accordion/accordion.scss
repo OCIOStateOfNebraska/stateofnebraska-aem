@@ -28,7 +28,7 @@ $block: 'usa-accordion';
 		column-gap: units(1);
 		background-color: transparent; // to set transparency, I have to set it outside of the tokens, or an error occurs
 		background-image: none;
-		color: color(primary);
+		color: var(--theme-primary);
 		font-size: size('body', 5);
 
 		&:before {
@@ -38,7 +38,7 @@ $block: 'usa-accordion';
 			width: $accordion-circle;
 			height: $accordion-circle;
 			border-radius: 50%;
-			background-color: color(secondary);
+			background-color: var(--theme-secondary);
 			background-position: center center;
 			content: '';
 		}
@@ -62,7 +62,7 @@ $block: 'usa-accordion';
 		&:focus-visible {
 			background-color: transparent;
 			background-image: none;
-			color: color('primary');
+			color: var(--theme-primary);
 			text-decoration: underline;
 		}
 	}
@@ -76,30 +76,30 @@ $block: 'usa-accordion';
 			@include u-radius(0);
 			@include u-height('full');
 
-			background: color('primary');
+			background: var(--theme-primary);
 			color: color('white');
 
 			&[aria-expanded='true'] {
 				background-color: color('white');
-				color: color('primary');
-				box-shadow: 0 -4px 16px -6px rgb(133 133 133 / 45%);
+				color: var(--theme-primary);
+				box-shadow: 0 -4px 16px -6px var(--theme-shadow-neutral-45);
 
 			}
 
 			&[aria-expanded='false'] {
-				background-color: color('primary');
+				background-color: var(--theme-primary);
 				color: color('white');
 			}
 
 			&:hover {
 				background-color: color('white');
-				color: color('primary');
+				color: var(--theme-primary);
 			}
 		}
 
 		&__content {
 			background-color: color('white');
-			box-shadow: inset 0 10px 2px -7px #80808045;
+			box-shadow: inset 0 10px 2px -7px var(--theme-shadow-inset-neutral);
 		}
 	}
 }
@@ -133,7 +133,7 @@ $block: 'usa-accordion';
 						&:hover,
 						&:focus,
 						&:focus-visible {
-							background-color: color('primary-darker');
+							background-color: var(--theme-primary-dark);
 							color: color('white');
 						}
 					}
@@ -150,7 +150,7 @@ $block: 'usa-accordion';
 				grid-column-start: 1;
 				border-radius: 0 0 6px 6px;
 				background-color: color('white');
-				box-shadow: 0 8px 8px -6px rgb(133 133 133 / 45%);
+				box-shadow: 0 8px 8px -6px var(--theme-shadow-neutral-45);
 
 				p {
 					@include u-maxw('full');

@@ -36,7 +36,7 @@ $block: 'events-list';
 		padding: units(1);
 		border-top-left-radius: radius('sm');
 		border-top-right-radius: radius('sm');
-		background-color: color('primary');
+		background-color: var(--theme-primary);
 		color: color('white');
 		font-family: family('ui');
 		font-size: size('ui', 6);
@@ -50,11 +50,11 @@ $block: 'events-list';
 		align-items: center;
 		justify-content: center;
 		padding: units(1);
-		border: 1px solid color('primary');
+		border: 1px solid var(--theme-primary);
 		border-top: none;
 		border-bottom-left-radius: radius('sm');
 		border-bottom-right-radius: radius('sm');
-		color: color('primary');
+		color: var(--theme-primary);
 		font-family: family('ui');
 		font-size: size('ui', 6);
 		font-weight: fw('bold');
@@ -78,16 +78,16 @@ $block: 'events-list';
 	}
 
 	&__link {
-		color: color('primary');
+		color: var(--theme-link);
 		text-decoration: underline;
 
 		&:hover,
 		&:focus {
-			color: color('primary-dark');
+			color: var(--theme-primary-dark);
 		}
 
 		&:focus {
-			outline: units(0.5) solid color('primary');
+			outline: units(0.5) solid var(--theme-primary);
 			outline-offset: units(0.5);
 		}
 	}

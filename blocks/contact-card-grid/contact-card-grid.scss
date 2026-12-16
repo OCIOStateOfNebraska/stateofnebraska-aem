@@ -14,11 +14,6 @@
 	$card-padding: units(3); // 24px (used for card body and media padding)
 	$body-gap: units(1); // 8px
 
-	// Placeholder colors
-	$placeholder-bluegray: #5a8f9b;
-	$placeholder-bluegray-light: #a0c4cc;
-	$placeholder-bluegray-dark: #3d6b77;
-
 	// Load USWDS card base styles
 	@include meta.load-css('~uswds/usa-card/src/styles/usa-card');
 
@@ -117,13 +112,13 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		background: linear-gradient(to bottom right, $placeholder-bluegray 0%, $placeholder-bluegray-light 100%);
+		background: linear-gradient(to bottom right, var(--theme-placeholder-bluegray) 0%, var(--theme-placeholder-bluegray-light) 100%);
 	}
 
 	.contact-card__placeholder {
 		width: 101%; // Icon size relative to container to match Figma (81% * 1.25)
 		height: 101%;
-		color: $placeholder-bluegray-dark;
+		color: var(--theme-placeholder-bluegray-dark);
 	}
 
 	// Custom title text styling (not a standard USWDS element)

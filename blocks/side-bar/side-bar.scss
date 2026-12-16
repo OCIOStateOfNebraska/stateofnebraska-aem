@@ -39,7 +39,7 @@
 			flex-direction: column;
 			align-items: center;
 			width: 100%;
-			border-bottom: 1px solid #dfe1e2;
+			border-bottom: 1px solid var(--theme-border-subtle);
 
 			&:last-of-type{
 				border-bottom: none;
@@ -127,7 +127,7 @@
 				.side-bar{
 					@include at-media('tablet') {
 						padding-left: 2rem;
-						border-left: 1px solid #dfe1e2;
+						border-left: 1px solid var(--theme-border-subtle);
 					}
 				}
 			}

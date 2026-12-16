@@ -4,6 +4,23 @@
 
 $uswds-block: 'usa-alert';
 
+.usa-alert--emergency,
+.usa-site-alert--emergency {
+	.usa-alert__body {
+		a {
+			&:not(.usa-button) {
+				&,
+				&:visited,
+				&:hover,
+				&:focus,
+				&:active {
+					color: color('white');
+				}
+			}
+		}
+	}
+}
+
 // stylelint-disable-next-line scss/selector-nest-combinators
 .usa-site-alert .#{$uswds-block},
 .#{$uswds-block} {
@@ -132,7 +149,7 @@ $uswds-block: 'usa-alert';
 					width: 2rem;
 					height: 2rem;
 					background: none;
-					background-color: #1b1b1b;
+					background-color: var(--theme-alert-icon);
 					content: '';
 					mask-image: url('/icons/usa-icons/info.svg'), linear-gradient(transparent, transparent);
 					mask-position: center center;
@@ -145,15 +162,15 @@ $uswds-block: 'usa-alert';
 	}
 	
 	&.usa-site-alert--error {
-		@include decorate-site-alert(#f4e3db, #d54309);
+		@include decorate-site-alert(var(--theme-alert-error-bg), var(--theme-alert-error-border));
 	}
 	
 	&.usa-site-alert--warning {
-		@include decorate-site-alert(#faf3d1, #ffbe2e);
+		@include decorate-site-alert(var(--theme-alert-warning-bg), var(--theme-alert-warning-border));
 	}
 	
 	&.usa-site-alert--success {
-		@include decorate-site-alert(#ecf3ec, #00a91c);
+		@include decorate-site-alert(var(--theme-alert-success-bg), var(--theme-alert-success-border));
 	}
 
 	&.no-icon {

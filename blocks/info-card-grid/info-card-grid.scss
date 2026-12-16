@@ -9,15 +9,19 @@ $block: 'usa-card';
 
 	.#{$block} {
 		.usa-button {
-			$button-context: 'Button';
-
-			@include set-text-and-bg('secondary', $context: $button-context);
 			width: 100%;
+			background-color: var(--theme-info-card-button-bg);
+			color: var(--theme-info-card-button-text);
 
 			&:hover,
 			&.usa-button--hover {
-				@include set-text-and-bg('secondary-light', $context: $button-context);
+				background-color: var(--theme-info-card-button-hover);
+				color: var(--theme-info-card-button-text);
 			}
+		}
+
+		&__heading {
+			color: var(--theme-link);
 		}
 	}
 
@@ -65,36 +69,28 @@ $block: 'usa-card';
 						color: color('ink');
 					}
 				}
+
+				.info-card-grid {
+					&.blue {
+						.usa-card__container {
+							background-color: var(--theme-info-card-blue-bg, var(--theme-section-bg));
+						}
+					}
+				}
 			}
 		}
 	}
 }
 
-body {
-	&.theme--nde {
-		.info-card-grid-wrapper {
-			.#{$block} {
-				.usa-button {
-					background: #{$ne-color-nde-accent};	
+.info-card-grid {
+	&.blue {
+		.usa-card__container {
+			background-color: var(--theme-info-card-blue-bg, #{color('white')});
+		}
 
-					&:hover,
-					&.usa-button--hover {
-						background: #{$ne-color-nde-accent-light};
-					}
-				}
-
-				&__heading {
-					color: #{$ne-color-nde};
-				}
-
-			}
-
-			.info-card-grid {
-				&.blue {
-					.#{$block}__container {
-						background: #{$ne-color-nde};
-					}
-				}
+		&.filled {
+			.usa-card__container {
+				background-color: var(--theme-info-card-blue-bg, var(--theme-card-filled-bg));
 			}
 		}
 	}

@@ -80,8 +80,8 @@
 				height: 50%;
 				max-height: 50%;
 				padding: 2rem;
-				border-top: 4px solid color('secondary');
-				background: white;
+				border-top: 4px solid var(--theme-secondary);
+				background: color('white');
 
 
 				@include at-media('tablet') {
@@ -90,14 +90,17 @@
 					height: auto;
 					max-height: 30%;
 					border-top: transparent;
-					background: linear-gradient(to top, #000, #00000057);
+					background: var(--theme-carousel-overlay);
 
 					a {
-						color: white;
-						text-shadow: 0 0 4px black;
+						color: color('white');
+						text-shadow: 0 0 4px color('black');
 
-						&:visited {
-							color: white;
+						&:visited,
+						&:hover,
+						&:focus,
+						&:active {
+							color: color('white');
 						}
 					}
 				}
@@ -106,14 +109,14 @@
 			&__indicator {
 				width: 18px;
 				height: 18px;
-				border: 1px solid #37373780;
+				border: 1px solid var(--theme-carousel-indicator-border);
 				border-radius: 10px;
-				background: #ffffffb3;
+				background: var(--theme-carousel-indicator-bg);
 
 
 				&.usa-current {
 					width: 35px;
-					background-color: color('secondary');
+					background-color: var(--theme-secondary);
 				}
 			}
 		}
@@ -141,14 +144,14 @@
 				margin: 0;
 				padding: 0;
 				border-radius: 0;
-				background-color: #0000006e;
-				box-shadow: 0 0 2px 1px #ffffff29;
+				background-color: var(--theme-carousel-controls-bg);
+				box-shadow: 0 0 2px 1px var(--theme-carousel-controls-shadow);
 				z-index: 2;
 
 				svg {
 					flex-basis: 75%;
 					height: auto;
-					fill: white;
+					fill: color('white');
 				}
 
 				&.carousel-toggle {
@@ -226,7 +229,7 @@ main {
 	}
 }
 
-@mixin collection-theme($controls-bg, $svg-fill, $content-bg, $link, $link-visited,$content-border: none , $text-shadow:0 0 4px #000 ) {
+@mixin collection-theme($controls-bg, $svg-fill, $content-bg, $link, $link-visited,$content-border: none , $text-shadow:0 0 4px color('black') ) {
 	&.carousel {
 
 		.carousel-controls {
@@ -252,6 +255,12 @@ main {
 					&:visited {
 						color: $link-visited;
 					}
+
+					&:hover,
+					&:focus,
+					&:active {
+						color: $link;
+					}
 				}
 			}
 		}
@@ -267,39 +276,39 @@ main {
 
 
 .blue {
-	@include collection-theme(#033546b5,
-	color('secondary'),
-	linear-gradient(to top, #003040, #006080),
-	#fec943,
-	#fed97c,
-	2px solid #ffc44d);
+	@include collection-theme(var(--theme-carousel-blue-controls),
+	var(--theme-secondary),
+	var(--theme-carousel-blue-bg),
+	var(--theme-carousel-link),
+	var(--theme-carousel-link-visited),
+	var(--theme-carousel-blue-border));
 }
 
 .red {
-	@include collection-theme(#5e0f2bad,
-	color('secondary'),
-	linear-gradient(to top, #5e0f2a, #bd1f53),
-	#fec943,
-	#fed97c,
-	2px solid #ffc44d);
+	@include collection-theme(var(--theme-carousel-red-controls),
+	var(--theme-secondary),
+	var(--theme-carousel-red-bg),
+	var(--theme-carousel-link),
+	var(--theme-carousel-link-visited),
+	var(--theme-carousel-red-border));
 }
 
 .yellow {
-	@include collection-theme(#fec943ad,
-	#003040,
-	linear-gradient(to top, #a07301, #fec943),
-	#004d66,
-	#003040,	
-	2px solid #003040,	
+	@include collection-theme(var(--theme-carousel-yellow-controls),
+	var(--theme-carousel-dark),
+	var(--theme-carousel-yellow-bg),
+	var(--theme-carousel-yellow-link),
+	var(--theme-carousel-dark),
+	var(--theme-carousel-yellow-border),
 	none);
 }
 
 .green {
-	@include collection-theme(#a4aa2db3,
-	#003040,		
-	linear-gradient(to top, #5b5f19, #b6bd32),
-	#004d66,
-	#003040,	
-	2px solid #003040,	
+	@include collection-theme(var(--theme-carousel-green-controls),
+	var(--theme-carousel-dark),
+	var(--theme-carousel-green-bg),
+	var(--theme-carousel-green-link),
+	var(--theme-carousel-green-link-visited),
+	var(--theme-carousel-green-border),
 	none);
 }

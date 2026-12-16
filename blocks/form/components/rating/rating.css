@@ -14,13 +14,13 @@ main .form .rating.disabled .star {
 }
 
 main .form .rating .star.selected {
-		color: #f8d053;
+		color: var(--theme-rating-star-selected);
 }
 
 main .form .rating:hover .star.hover {
-		color: #ecba24;
+		color: var(--theme-rating-star-hover);
 }
 
 main .form .rating.disabled .star:not(.selected) {
-		color: #ccc;
+		color: var(--theme-form-border);
 }
