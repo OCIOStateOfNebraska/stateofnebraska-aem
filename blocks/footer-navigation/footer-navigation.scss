@@ -260,3 +260,17 @@
 		}
 	}
 }
+
+body{ 
+	&.theme--nde { 
+		.usa-footer {
+			&__logo-social-row{
+				background-color: #{$ne-color-nde};
+			}
+
+			&__secondary-section {
+				background-color: #{$ne-color-nde-dark};
+			}
+		}
+	}
+}

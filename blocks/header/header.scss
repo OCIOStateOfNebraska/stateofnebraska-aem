@@ -377,3 +377,26 @@
 		}
 	}
 }
+
+body{
+	&.theme--nde { 
+		.usa-header {
+			background-color: #{$ne-color-nde};
+
+			.usa-text-input {
+				background-color: #{$ne-color-nde-dark};
+			}
+
+			.usa-button {
+				background-color: #{$ne-color-nde-accent};
+
+				&:hover,
+				&:active 
+				{
+					background-color: #{$ne-color-nde-accent-light};
+				}
+			}
+		}
+	}
+}
+	

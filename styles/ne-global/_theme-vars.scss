@@ -53,3 +53,21 @@
 	--theme-card-filled-text: #{color('white')};
 	--theme-card-filled-accent: #{color('white')};
 }
+
+.theme--nde {
+	--theme-hero-bg: #{$ne-color-nde};
+	--theme-hero-primary: #{$ne-color-nde};
+	--theme-hero-secondary: #{$ne-color-nde-accent};
+	--theme-footer: #{$ne-color-nde-dark};
+	--theme-icons: #{$ne-color-nde-accent};
+	--theme-section-bg: #{$ne-color-nde-dark};
+	--theme-section-bg-light: #{$ne-color-nde-light};
+	--theme-icon-btn-grid: #{$ne-color-nde};
+	--theme-icon-btn-grid-text: #{color('white')};
+	--theme-icon-btn-grid-hover: #{color('accent-warm-lighter')};
+	--theme-card-accent: #{$ne-color-nde-accent};
+	--theme-card-button-text: #{color('ink')};
+	--theme-card-heading: #{$ne-color-nde};
+	--theme-card-filled-text: #{color('white')};
+	--theme-card-filled-accent: #{$ne-color-nde-accent};
+}

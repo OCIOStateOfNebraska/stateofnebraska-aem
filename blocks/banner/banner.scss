@@ -15,3 +15,9 @@ $uswds-block: 'usa-banner';
 		}
 	}
 }
+
+.theme--nde {
+	.#{$uswds-block} {
+		background: #{$ne-color-nde-dark};
+	}
+}

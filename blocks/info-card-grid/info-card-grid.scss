@@ -2,9 +2,9 @@
 @use './card-grid-base';
 @use 'sass:math';
 
-.info-card-grid-wrapper {
-	$block: 'usa-card';
+$block: 'usa-card';
 
+.info-card-grid-wrapper {
 	@include card-grid-base.card-grid-wrapper;
 
 	.#{$block} {
@@ -40,6 +40,7 @@
 	.section-background--theme & {
 		.#{$block} {
 			.usa-button {
+
 				&,
 				&:hover,
 				&.usa-button--hover {
@@ -56,11 +57,42 @@
 		&:has(.filled) {
 			.#{$block} {
 				.usa-button {
+
 					&,
 					&:hover,
 					&.usa-button--hover {
 						background: var(--theme-card-filled-accent);
 						color: color('ink');
+					}
+				}
+			}
+		}
+	}
+}
+
+body {
+	&.theme--nde {
+		.info-card-grid-wrapper {
+			.#{$block} {
+				.usa-button {
+					background: #{$ne-color-nde-accent};	
+
+					&:hover,
+					&.usa-button--hover {
+						background: #{$ne-color-nde-accent-light};
+					}
+				}
+
+				&__heading {
+					color: #{$ne-color-nde};
+				}
+
+			}
+
+			.info-card-grid {
+				&.blue {
+					.#{$block}__container {
+						background: #{$ne-color-nde};
 					}
 				}
 			}
