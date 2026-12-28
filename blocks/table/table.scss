@@ -165,7 +165,7 @@ $table-icon: px-to-rem(28px);
 
 			&:has(td) {
 				>td {
-					background-color: color('accent-cool-lighter');
+					background-color: var(--theme-table-row-hover);
 					color: color('black');
 
 					&:first-child {
@@ -229,23 +229,21 @@ $table-icon: px-to-rem(28px);
 		}
 
 
-		&[aria-sort='ascending'] {
-			background-color: var(--theme-primary-light);
+		&[data-sortable] {
+			&[aria-sort='ascending'],
+			&[aria-sort='descending'] {
+				background-color: var(--theme-table-sorted-header-bg);
 
-			button {
-				&:focus {
-					outline-color: var(--theme-secondary);
-				}
-			}
-		}
+				button {
+					color: var(--theme-table-sorted-header-text);
 
-		&[aria-sort='descending'] {
-			background-color: var(--theme-primary-light);
+					svg {
+						fill: var(--theme-table-sorted-header-text);
+					}
 
-			button {
-
-				&:focus {
-					outline-color: var(--theme-secondary);
+					&:focus {
+						outline-color: var(--theme-secondary);
+					}
 				}
 			}
 		}
