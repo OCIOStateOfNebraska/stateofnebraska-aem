@@ -221,13 +221,13 @@
 	--theme-secondary-btn-hover: #{$ne-color-nde-accent-light};
 	--theme-secondary-btn-text: #{color('ink')};
 	--theme-primary: #{$ne-color-nde};
-	--theme-primary-light: #{$ne-color-nde-lighter};
-	--theme-primary-light-medium: #{$ne-color-nde-light-medium};
-	--theme-primary-lighter: #{$ne-color-nde-lighter};
+	--theme-primary-light: #{$ne-color-nde-lightest};
+	--theme-primary-light-medium: #{$ne-color-nde-lighter};
+	--theme-primary-lighter: #{$ne-color-nde-lightest};
 	--theme-primary-dark: #{$ne-color-nde-dark};
 	--theme-primary-hover: #{$ne-color-nde-dark};
 	--theme-secondary: #{$ne-color-nde-accent};
-	--theme-table-row-hover: #{$ne-color-nde-light-medium};
+	--theme-table-row-hover: #{$ne-color-nde-lighter};
 	--theme-table-sorted-header-bg: #{$ne-color-nde-secondary};
 	--theme-table-sorted-header-text: #{color('white')};
 	--theme-link: #{$ne-color-nde};
@@ -251,9 +251,9 @@
 	--theme-carousel-green-link-visited: #{$ne-color-nde-dark};
 	--theme-carousel-green-border: 2px solid #{$ne-color-nde-dark};
 	--theme-placeholder-bluegray: #{$ne-color-nde-accent-light};
-	--theme-placeholder-bluegray-light: #{$ne-color-nde-lighter};
+	--theme-placeholder-bluegray-light: #{$ne-color-nde-lightest};
 	--theme-placeholder-bluegray-dark: #{$ne-color-nde-dark};
-	--theme-form-accordion-background: #{$ne-color-nde-lighter};
+	--theme-form-accordion-background: #{$ne-color-nde-lightest};
 	--theme-form-accordion-icon: #{$ne-color-nde};
 	--theme-form-accordion-border: #{$ne-color-nde-dark};
 }
